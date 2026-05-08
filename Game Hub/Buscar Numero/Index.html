@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adivina el Número 🎯</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+ 
+  <!-- ========== PANTALLA: MODO ========== -->
+  <div class="pantalla" id="pantalla-modo">
+    <h1>🎯 Adivina el Número</h1>
+    <p class="subtitulo">Elige cómo quieres jugar</p>
+    <div class="opciones-modo">
+      <button class="btn-modo" id="btn-1p">🤖<span>1 Jugador</span><small>Tú vs la máquina</small></button>
+      <button class="btn-modo" id="btn-2p">👥<span>2 Jugadores</span><small>Turno a turno</small></button>
+    </div>
+  </div>
+ 
+  <!-- ========== PANTALLA: DIFICULTAD (1P) ========== -->
+  <div class="pantalla oculto" id="pantalla-dificultad">
+    <button class="btn-back" id="back-dificultad">← Volver</button>
+    <h2>Elige dificultad</h2>
+    <div class="opciones-modo">
+      <button class="btn-modo" data-max="100" data-min-int="5" data-max-int="15">🟢<span>Fácil</span><small>Del 1 al 100</small></button>
+      <button class="btn-modo" data-max="250" data-min-int="7" data-max-int="20">🟡<span>Medio</span><small>Del 1 al 250</small></button>
+      <button class="btn-modo" data-max="500" data-min-int="10" data-max-int="25">🔴<span>Difícil</span><small>Del 1 al 500</small></button>
+    </div>
+  </div>
+ 
+  <!-- ========== PANTALLA: INTENTOS (1P) ========== -->
+  <div class="pantalla oculto" id="pantalla-intentos">
+    <button class="btn-back" id="back-intentos">← Volver</button>
+    <h2>¿Cuántos intentos?</h2>
+    <div class="slider-box">
+      <input type="range" id="slider-intentos" min="5" max="15" value="10" step="1">
+      <div class="slider-valor"><span id="valor-intentos">10</span> intentos</div>
+    </div>
+    <p class="slider-hint" id="slider-hint">A mayor intentos, más fácil</p>
+    <button class="btn-primary" id="btn-iniciar-1p">¡Jugar!</button>
+  </div>
+ 
+  <!-- ========== PANTALLA: ELEGIR NÚMERO 2P ========== -->
+  <div class="pantalla oculto" id="pantalla-elegir">
+    <h2 id="titulo-elegir">Jugador 1 — Elige tu número secreto</h2>
+    <p class="subtitulo" id="sub-elegir">El otro jugador no debe ver la pantalla</p>
+    <div class="tablero-elegir" id="tablero-elegir"></div>
+    <p class="num-seleccionado" id="num-seleccionado-txt" style="display:none"></p>
+    <button class="btn-primary oculto" id="btn-confirmar-secreto">Confirmar número secreto 🔒</button>
+  </div>
+ 
+  <!-- ========== PANTALLA: RULETA ========== -->
+  <div class="pantalla oculto" id="pantalla-ruleta">
+    <h2>¿Quién empieza?</h2>
+    <div class="ruleta-wrapper">
+      <div class="ruleta" id="ruleta">🎲</div>
+    </div>
+    <p class="subtitulo" id="ruleta-resultado"></p>
+    <button class="btn-primary oculto" id="btn-empezar-2p">¡A jugar!</button>
+  </div>
+ 
+  <!-- ========== PANTALLA: JUEGO ========== -->
+  <div class="pantalla oculto" id="pantalla-juego">
+ 
+    <!-- Header del juego -->
+    <div class="juego-header">
+      <div class="juego-info">
+        <span class="info-label">Turno</span>
+        <span class="info-valor" id="turno-actual">Tú</span>
+      </div>
+      <div class="juego-info">
+        <span class="info-label">Intentos</span>
+        <span class="info-valor rojo" id="intentos-restantes">10</span>
+      </div>
+      <div class="juego-info">
+        <span class="info-label">Rango</span>
+        <span class="info-valor" id="rango-actual">1-100</span>
+      </div>
+    </div>
+ 
+    <!-- Mensaje de pista -->
+    <div class="mensaje" id="mensaje">¡Selecciona un número del tablero!</div>
+ 
+    <!-- Tablero de números -->
+    <div class="tablero" id="tablero"></div>
+ 
+    <!-- Historial -->
+    <div class="historial-box">
+      <p class="historial-titulo">Historial</p>
+      <div class="historial" id="historial"></div>
+    </div>
+ 
+  </div>
+ 
+  <!-- ========== PANTALLA: RESULTADO ========== -->
+  <div class="pantalla oculto" id="pantalla-resultado">
+    <div class="resultado-emoji" id="resultado-emoji">🏆</div>
+    <h2 id="resultado-titulo">¡Ganaste!</h2>
+    <p id="resultado-msg"></p>
+    <button class="btn-primary" id="btn-reiniciar">Jugar de nuevo</button>
+  </div>
+ 
+</div>
+<script src="script.js"></script>
+</body>
+</html>

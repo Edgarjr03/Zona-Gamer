@@ -1,0 +1,282 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background: #0d0d0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.container {
+  background: #1a1a1a;
+  border: 1px solid #e63030;
+  border-radius: 20px;
+  padding: 28px 24px;
+  width: 100%;
+  max-width: 620px;
+  box-shadow: 0 0 40px rgba(230,48,48,0.15);
+}
+
+.pantalla { display: flex; flex-direction: column; gap: 20px; }
+.oculto   { display: none !important; }
+
+h1 { color: #fff; font-size: 28px; text-align: center; }
+h2 { color: #fff; font-size: 22px; text-align: center; }
+.subtitulo { color: #666; font-size: 14px; text-align: center; }
+
+/* ========== SECCIONES MENÚ ========== */
+.seccion { display: flex; flex-direction: column; gap: 10px; }
+.seccion-label { color: #888; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ========== OPCIONES TAMAÑO ========== */
+.opciones-tamano {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-tamano {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 10px;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 14px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-tamano:hover,
+.btn-tamano.active {
+  border-color: #e63030;
+  background: #1f1f1f;
+}
+
+.btn-tamano.active { border-width: 2px; }
+
+.tamano-grid { font-size: 22px; font-weight: 700; color: #e63030; }
+.btn-tamano small { font-size: 11px; color: #666; }
+
+/* ========== OPCIONES MODO ========== */
+.opciones-modo { display: flex; gap: 10px; }
+
+.btn-modo {
+  flex: 1;
+  padding: 10px;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 10px;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-modo.active {
+  background: #e63030;
+  border-color: #e63030;
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn-modo:hover:not(.active) { border-color: #e63030; color: #fff; }
+
+/* ========== BOTONES ========== */
+.btn-primary {
+  padding: 14px;
+  background: #e63030;
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary:hover { background: #ff4444; }
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-secondary {
+  padding: 11px;
+  background: transparent;
+  border: 1px solid #333;
+  border-radius: 12px;
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: #e63030; color: #e63030; }
+
+/* ========== HEADER JUEGO ========== */
+.juego-header {
+  display: flex;
+  gap: 8px;
+}
+
+.stat-box {
+  flex: 1;
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-left: 3px solid #e63030;
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.stat-label { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 1px; }
+.stat-valor { font-size: 16px; font-weight: 700; color: #fff; }
+.stat-valor.rojo { color: #e63030; }
+
+/* ========== MARCADOR 2P ========== */
+.marcador-2p {
+  display: flex;
+  gap: 10px;
+}
+
+.score-j {
+  flex: 1;
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.score-nombre { font-size: 13px; color: #888; }
+.score-num { font-size: 24px; font-weight: 700; color: #e63030; }
+
+.score-j.activo { border-color: #e63030; }
+.score-j.activo .score-nombre { color: #fff; }
+
+/* ========== TABLERO ========== */
+.tablero {
+  display: grid;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* ========== CARTA ========== */
+.carta {
+  width: 80px;
+  height: 80px;
+  perspective: 600px;
+  cursor: pointer;
+}
+
+.carta-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+  border-radius: 10px;
+}
+
+.carta.volteada .carta-inner,
+.carta.encontrada .carta-inner {
+  transform: rotateY(180deg);
+}
+
+.carta-front,
+.carta-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  border: 1px solid #333;
+}
+
+/* Frente: el reverso de la carta (lo que ves cuando está tapada) */
+.carta-front {
+  background: #111;
+  color: #e63030;
+  font-size: 24px;
+  font-weight: 700;
+  border: 1px solid #2a2a2a;
+}
+
+.carta-front::after {
+  content: '🃏';
+  font-size: 28px;
+}
+
+/* Back: el emoji (lo que ves cuando está volteada) */
+.carta-back {
+  background: #1f1f1f;
+  border-color: #e63030;
+  transform: rotateY(180deg);
+}
+
+/* Carta encontrada */
+.carta.encontrada .carta-back {
+  background: rgba(230, 48, 48, 0.15);
+  border-color: #e63030;
+  border-width: 2px;
+}
+
+/* Animación al encontrar par */
+.carta.encontrada {
+  animation: parEncontrado 0.4s ease forwards;
+}
+
+@keyframes parEncontrado {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* Animación al fallar */
+.carta.error .carta-inner {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotateY(180deg) translateX(0); }
+  25%       { transform: rotateY(180deg) translateX(-6px); }
+  75%       { transform: rotateY(180deg) translateX(6px); }
+}
+
+/* ========== RESULTADO ========== */
+.resultado-emoji { font-size: 72px; text-align: center; }
+#resultado-titulo { text-align: center; }
+#resultado-msg { color: #888; font-size: 14px; text-align: center; line-height: 1.6; }
+
+.stats-finales {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stat-final {
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-left: 3px solid #e63030;
+  border-radius: 10px;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 100px;
+}
+
+.stat-final-label { font-size: 11px; color: #555; text-transform: uppercase; letter-spacing: 1px; }
+.stat-final-valor { font-size: 22px; font-weight: 700; color: #e63030; }

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4 en Raya 🔴</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- ========== PANTALLA: MENÚ ========== -->
+  <div class="pantalla" id="pantalla-menu">
+    <h1>🔴 4 en Raya</h1>
+    <p class="subtitulo">Conecta 4 fichas en línea para ganar</p>
+
+    <div class="opciones-modo">
+      <button class="btn-modo" id="btn-1p">
+        🤖<span>VS CPU</span><small>Tú vs la máquina</small>
+      </button>
+      <button class="btn-modo" id="btn-2p">
+        👥<span>2 Jugadores</span><small>Turno a turno</small>
+      </button>
+    </div>
+
+    <!-- Selector dificultad CPU -->
+    <div id="dificultad-box" class="oculto">
+      <p class="seccion-label">Dificultad de la CPU</p>
+      <div class="opciones-dif">
+        <button class="btn-dif active" data-dif="facil">🟢 Fácil</button>
+        <button class="btn-dif" data-dif="medio">🟡 Medio</button>
+        <button class="btn-dif" data-dif="dificil">🔴 Difícil</button>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="btn-jugar">¡Jugar!</button>
+  </div>
+
+  <!-- ========== PANTALLA: JUEGO ========== -->
+  <div class="pantalla oculto" id="pantalla-juego">
+
+    <div class="juego-header">
+      <div class="jugador-box" id="box-j1">
+        <div class="ficha-mini rojo"></div>
+        <div>
+          <span class="j-nombre" id="nombre-j1">Jugador 1</span>
+          <span class="j-score" id="score-j1">0</span>
+        </div>
+      </div>
+      <div class="turno-centro">
+        <span class="turno-label">Turno</span>
+        <div class="ficha-mini" id="ficha-turno"></div>
+      </div>
+      <div class="jugador-box derecha" id="box-j2">
+        <div>
+          <span class="j-nombre" id="nombre-j2">CPU</span>
+          <span class="j-score" id="score-j2">0</span>
+        </div>
+        <div class="ficha-mini blanco"></div>
+      </div>
+    </div>
+
+    <div class="mensaje" id="mensaje">¡Selecciona una columna!</div>
+
+    <!-- Flechas indicadoras de columna -->
+    <div class="flechas" id="flechas"></div>
+
+    <!-- Tablero -->
+    <div class="tablero" id="tablero"></div>
+
+    <div class="juego-botones">
+      <button class="btn-secondary" id="btn-reiniciar">↩ Reiniciar partida</button>
+      <button class="btn-secondary" id="btn-menu">🏠 Menú</button>
+    </div>
+
+  </div>
+
+  <!-- ========== PANTALLA: RESULTADO ========== -->
+  <div class="pantalla oculto" id="pantalla-resultado">
+    <div class="resultado-emoji" id="resultado-emoji">🏆</div>
+    <h2 id="resultado-titulo">¡Ganaste!</h2>
+    <p id="resultado-msg"></p>
+    <div class="res-botones">
+      <button class="btn-primary" id="btn-jugar-nuevo">Jugar de nuevo</button>
+      <button class="btn-secondary" id="btn-res-menu">🏠 Menú</button>
+    </div>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dulce Envenenado</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-title">🍬 DULCE ENVENENADO</div>
+  <div class="header-sub">elige con cuidado...</div>
+</div>
+
+<!-- PANTALLA DE COBERTURA (cambio de turno secreto) -->
+<div id="cover-screen" class="cover-screen hidden">
+  <div style="font-size:56px;">🍬</div>
+  <div class="cover-msg" id="cover-msg"></div>
+  <div class="cover-sub" id="cover-sub"></div>
+  <button class="btn-red" id="cover-btn" style="margin-top:1rem;"></button>
+</div>
+
+<!-- ══ MENÚ PRINCIPAL ══ -->
+<div id="screen-menu" class="screen active">
+  <div class="section-title" style="margin-bottom:1.5rem;">MODO DE JUEGO</div>
+  <div class="menu-grid">
+    <button class="menu-btn primary" onclick="goTo('screen-1p-diff')">👤 UN JUGADOR</button>
+    <button class="menu-btn" onclick="goTo('screen-2p-diff')">👥 DOS JUGADORES</button>
+  </div>
+</div>
+
+<!-- ══ DIFICULTAD 1P ══ -->
+<div id="screen-1p-diff" class="screen">
+  <div class="section-title">MODO: UN JUGADOR</div>
+  <div class="section-title" style="margin-top:0.5rem;">SELECCIONA DIFICULTAD</div>
+  <div class="diff-grid">
+    <button class="diff-btn" onclick="start1P('easy')">😊 FÁCIL<br><span style="font-size:7px;color:var(--muted);">3×4 — 12 dulces</span></button>
+    <button class="diff-btn" onclick="start1P('medium')">😐 MEDIO<br><span style="font-size:7px;color:var(--muted);">4×5 — 20 dulces</span></button>
+    <button class="diff-btn" onclick="start1P('hard')">😈 DIFÍCIL<br><span style="font-size:7px;color:var(--muted);">5×6 — 30 dulces</span></button>
+  </div>
+  <button class="back-link" onclick="goTo('screen-menu')">← VOLVER</button>
+</div>
+
+<!-- ══ DIFICULTAD 2P ══ -->
+<div id="screen-2p-diff" class="screen">
+  <div class="section-title">MODO: DOS JUGADORES</div>
+  <div class="section-title" style="margin-top:0.5rem;">SELECCIONA DIFICULTAD</div>
+  <div class="diff-grid">
+    <button class="diff-btn" onclick="start2PDice('easy')">😊 FÁCIL<br><span style="font-size:7px;color:var(--muted);">3×4 — 12 dulces</span></button>
+    <button class="diff-btn" onclick="start2PDice('medium')">😐 MEDIO<br><span style="font-size:7px;color:var(--muted);">4×5 — 20 dulces</span></button>
+    <button class="diff-btn" onclick="start2PDice('hard')">😈 DIFÍCIL<br><span style="font-size:7px;color:var(--muted);">5×6 — 30 dulces</span></button>
+  </div>
+  <button class="back-link" onclick="goTo('screen-menu')">← VOLVER</button>
+</div>
+
+<!-- ══ DADO 2P ══ -->
+<div id="screen-dice" class="screen">
+  <div class="section-title">LANZAR DADO</div>
+  <div class="turn-box" id="dice-msg">Haz clic en el dado para decidir quién envenena primero</div>
+  <div class="dice-section">
+    <div class="dice" id="dice-el" onclick="rollDice()">🎲</div>
+    <div style="font-size:11px;color:var(--muted);text-align:center;" id="dice-result"></div>
+  </div>
+  <button class="back-link" onclick="goTo('screen-2p-diff')">← VOLVER</button>
+</div>
+
+<!-- ══ JUEGO 1P ══ -->
+<div id="screen-1p" class="screen">
+  <div class="status-bar" id="status-1p"></div>
+  <div class="turn-box" id="turn-1p"></div>
+  <div class="boards-wrapper">
+    <div class="board-section">
+      <div class="board" id="board-1p"></div>
+    </div>
+  </div>
+  <button class="back-link" onclick="confirmBack()">← MENÚ</button>
+</div>
+
+<!-- ══ JUEGO 2P ══ -->
+<div id="screen-2p" class="screen">
+  <div class="scoreboard" id="scoreboard-2p"></div>
+  <div class="turn-box" id="turn-2p"></div>
+  <div class="boards-wrapper" id="boards-2p"></div>
+  <button class="back-link" onclick="confirmBack()">← MENÚ</button>
+</div>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <span class="modal-emoji" id="modal-emoji"></span>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-msg" id="modal-msg"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

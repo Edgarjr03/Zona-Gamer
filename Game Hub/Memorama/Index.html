@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memorama 🃏</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- ========== PANTALLA: MENÚ ========== -->
+  <div class="pantalla" id="pantalla-menu">
+    <h1>🃏 Memorama</h1>
+    <p class="subtitulo">Encuentra todos los pares</p>
+
+    <div class="seccion">
+      <p class="seccion-label">Elige el tamaño del tablero</p>
+      <div class="opciones-tamano">
+        <button class="btn-tamano" data-cols="4" data-rows="4">
+          <span class="tamano-grid">4×4</span>
+          <small>8 pares — Fácil</small>
+        </button>
+        <button class="btn-tamano" data-cols="4" data-rows="6">
+          <span class="tamano-grid">4×6</span>
+          <small>12 pares — Medio</small>
+        </button>
+        <button class="btn-tamano" data-cols="6" data-rows="6">
+          <span class="tamano-grid">6×6</span>
+          <small>18 pares — Difícil</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="seccion">
+      <p class="seccion-label">¿Modo de juego?</p>
+      <div class="opciones-modo">
+        <button class="btn-modo active" data-modo="1p">🧠 1 Jugador</button>
+        <button class="btn-modo" data-modo="2p">👥 2 Jugadores</button>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="btn-jugar">¡Jugar!</button>
+  </div>
+
+  <!-- ========== PANTALLA: JUEGO ========== -->
+  <div class="pantalla oculto" id="pantalla-juego">
+
+    <div class="juego-header">
+      <div class="stat-box">
+        <span class="stat-label" id="label-turno">Turno</span>
+        <span class="stat-valor" id="turno-txt">Tú</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Pares</span>
+        <span class="stat-valor rojo" id="pares-txt">0/8</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Intentos</span>
+        <span class="stat-valor" id="intentos-txt">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Tiempo</span>
+        <span class="stat-valor" id="tiempo-txt">0s</span>
+      </div>
+    </div>
+
+    <!-- Marcador 2P -->
+    <div class="marcador-2p oculto" id="marcador-2p">
+      <div class="score-j">
+        <span class="score-nombre">Jugador 1</span>
+        <span class="score-num" id="score-j1">0</span>
+      </div>
+      <div class="score-j">
+        <span class="score-nombre">Jugador 2</span>
+        <span class="score-num" id="score-j2">0</span>
+      </div>
+    </div>
+
+    <div class="tablero" id="tablero"></div>
+
+    <button class="btn-secondary" id="btn-reiniciar-juego">↩ Menú principal</button>
+  </div>
+
+  <!-- ========== PANTALLA: RESULTADO ========== -->
+  <div class="pantalla oculto" id="pantalla-resultado">
+    <div class="resultado-emoji" id="resultado-emoji">🏆</div>
+    <h2 id="resultado-titulo">¡Ganaste!</h2>
+    <p id="resultado-msg"></p>
+    <div class="stats-finales" id="stats-finales"></div>
+    <button class="btn-primary" id="btn-jugar-nuevo">Jugar de nuevo</button>
+    <button class="btn-secondary" id="btn-menu">Menú principal</button>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

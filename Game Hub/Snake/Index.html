@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake 🐍</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <div class="container">
+ 
+    <!-- ENCABEZADO -->
+    <div class="header">
+      <h1>🐍 Snake</h1>
+      <div class="stats">
+        <div class="stat-box">
+          <span class="stat-label">Puntos</span>
+          <span class="stat-valor" id="puntos">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Mejor</span>
+          <span class="stat-valor" id="mejor">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Nivel</span>
+          <span class="stat-valor" id="nivel">1</span>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- CANVAS: aquí se dibuja el juego -->
+    <div class="canvas-wrapper">
+      <canvas id="canvas" width="400" height="400"></canvas>
+ 
+      <!-- Pantalla de inicio / game over -->
+      <div class="overlay" id="overlay">
+        <div class="overlay-content">
+          <h2 id="overlay-titulo">🐍 Snake</h2>
+          <p id="overlay-msg">Usa las flechas o WASD para moverte</p>
+          <p id="overlay-score" style="display:none;"></p>
+          <button id="btn-jugar">Jugar</button>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- CONTROLES INFO -->
+    <div class="controles-info">
+      <span>⬆⬇⬅➡ o WASD para mover</span>
+      <span>P para pausar</span>
+    </div>
+ 
+  </div>
+ 
+  <script src="script.js"></script>
+</body>
+</html>

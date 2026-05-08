@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piedra Papel Tijera</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <div class="container">
+ 
+    <!-- TÍTULO -->
+    <h1>✊ Piedra <span>Papel</span> Tijera ✂️</h1>
+ 
+    <!-- SELECTOR DE MODO -->
+    <div class="modos">
+      <button class="modo active" data-modo="cpu">🤖 VS Computadora</button>
+      <button class="modo" data-modo="pvp">👥 VS Jugador</button>
+    </div>
+ 
+    <!-- MARCADOR -->
+    <div class="marcador">
+      <div class="score-box">
+        <span class="score-nombre" id="nombre-j1">Tú</span>
+        <span class="score-numero" id="score-j1">0</span>
+      </div>
+      <div class="score-box empates">
+        <span class="score-nombre">Empates</span>
+        <span class="score-numero" id="score-empates">0</span>
+      </div>
+      <div class="score-box">
+        <span class="score-nombre" id="nombre-j2">CPU</span>
+        <span class="score-numero" id="score-j2">0</span>
+      </div>
+    </div>
+ 
+    <!-- ARENA DE JUEGO -->
+    <div class="arena">
+      <div class="lado">
+        <p class="lado-nombre" id="label-j1">Tú</p>
+        <div class="eleccion" id="eleccion-j1">❓</div>
+      </div>
+      <div class="vs">VS</div>
+      <div class="lado">
+        <p class="lado-nombre" id="label-j2">CPU</p>
+        <div class="eleccion" id="eleccion-j2">❓</div>
+      </div>
+    </div>
+ 
+    <!-- RESULTADO -->
+    <div class="resultado" id="resultado">¡Elige tu jugada!</div>
+ 
+    <!-- BOTONES JUGADOR 1 -->
+    <div class="controles">
+      <p class="controles-label" id="label-turno">Elige:</p>
+      <div class="botones">
+        <button class="btn-jugada" data-jugada="piedra">✊<span>Piedra</span></button>
+        <button class="btn-jugada" data-jugada="papel">🖐<span>Papel</span></button>
+        <button class="btn-jugada" data-jugada="tijera">✌️<span>Tijera</span></button>
+      </div>
+    </div>
+ 
+    <!-- BOTONES JUGADOR 2 (solo en modo PVP) -->
+    <div class="controles" id="controles-j2" style="display:none;">
+      <p class="controles-label">Jugador 2 elige:</p>
+      <div class="botones">
+        <button class="btn-jugada j2" data-jugada="piedra">✊<span>Piedra</span></button>
+        <button class="btn-jugada j2" data-jugada="papel">🖐<span>Papel</span></button>
+        <button class="btn-jugada j2" data-jugada="tijera">✌️<span>Tijera</span></button>
+      </div>
+    </div>
+ 
+    <!-- BOTÓN RESET -->
+    <button id="btn-reset">Reiniciar marcador</button>
+ 
+  </div>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
